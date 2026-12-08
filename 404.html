@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="robots" content="noindex">
+  <title>404 · 墨屿 MOYU</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) { document.documentElement.dataset.theme = 'tech'; }
+    })();
+  </script>
+</head>
+<body class="home-page">
+  <div class="backdrop" aria-hidden="true"><div class="grain"></div></div>
+  <main id="main" class="section-shell" style="min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:var(--header-h)">
+    <div>
+      <p class="section-kicker" style="justify-content:center"><span>404</span> LOST IN THE MOUNTAINS</p>
+      <h1 class="hero-title" style="font-size:clamp(4rem,14vw,9rem);line-height:1">山<br><em>中</em>无路</h1>
+      <p class="hero-lede" style="margin:24px auto 0">你要找的页面，可能被雾遮住了。</p>
+      <div class="hero-actions" style="justify-content:center;margin-top:32px">
+        <a class="btn btn-primary" href="/">回到首页</a>
+        <a class="btn btn-ghost" href="/#writing">去读文章</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

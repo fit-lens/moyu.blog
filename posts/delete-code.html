@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="真正困难的不是写出来，而是承认有些东西不该存在。一次删掉 1200 行代码的复盘。">
+  <meta property="og:title" content="深夜重构：关于删代码的勇气 · 墨屿 MOYU">
+  <meta property="og:description" content="真正困难的不是写出来，而是承认有些东西不该存在。一次删掉 1200 行代码的复盘。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/og-cover.png">
+  <meta property="article:published_time" content="2026-10-12">
+  <title>深夜重构：关于删代码的勇气 · 墨屿 MOYU</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) { document.documentElement.dataset.theme = 'tech'; }
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="ink-wash ink-wash--one"></div>
+    <div class="ink-wash ink-wash--two"></div>
+    <div class="ink-wash ink-wash--three"></div>
+    <div class="pure-frame"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="墨屿首页">
+        <span class="brand-mark" aria-hidden="true"><span>墨</span></span>
+        <span class="brand-text">
+          <strong>墨屿</strong>
+          <small>MOYU / PERSONAL BLOG</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html#writing"><span class="nav-num">01</span>文章</a>
+        <a href="../index.html#about"><span class="nav-num">02</span>关于</a>
+        <a href="../index.html#now"><span class="nav-num">03</span>此刻</a>
+        <a class="nav-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="切换视觉主题">
+          <button type="button" data-set-theme="tech" aria-pressed="true" title="科技风">
+            <span class="theme-glyph" aria-hidden="true">⌁</span><span class="theme-label">科技</span>
+          </button>
+          <button type="button" data-set-theme="ink" aria-pressed="false" title="古风">
+            <span class="theme-glyph" aria-hidden="true">墨</span><span class="theme-label">古风</span>
+          </button>
+          <button type="button" data-set-theme="pure" aria-pressed="false" title="简约风">
+            <span class="theme-glyph" aria-hidden="true">○</span><span class="theme-label">简约</span>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-shell">
+    <article class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#writing">文章</a>
+        <span aria-hidden="true">/</span>
+        <span>技术</span>
+      </nav>
+
+      <header class="article-header">
+        <p class="article-category">TECH / 技术</p>
+        <h1 class="article-title">深夜重构：关于删代码的勇气</h1>
+        <p class="article-subtitle">删除不是否定过去，而是给未来腾出位置。</p>
+        <div class="article-meta">
+          <span class="author">林墨</span>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime="2026-10-12">2026.10.12</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>5 分钟阅读</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>964 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <span class="banner-index">NO. 04</span>
+        <span class="banner-tag">技术</span>
+        <span class="banner-char">删</span>
+        <span class="banner-label">TECH / MOYU · 2026</span>
+      </div>
+
+      <div class="prose">
+<p>那天凌晨一点半，我按下删除键，屏幕上少了一千二百零四行代码。构建通过了，测试全绿，包体积小了 18KB。我盯着终端看了很久，没有想象中的心疼，反而像搬走了一件在客厅里放了三年、但从来没人坐的家具。</p>
+
+<h2 id="not-wrong">一、那段代码没有错</h2>
+<p>它曾经是对的。</p>
+<p>两年前，产品要做一个「可配置的工作流」。我们设计了一套很灵活的抽象：节点、连线、条件、执行器。每个概念都有接口，每个接口都有实现。它确实能跑，也支撑过几个真实的客户。</p>
+<p>后来需求变了。工作流被收敛成三条固定路径，配置入口下线，只剩下后台一个没人打开的旧页面。那套抽象还在，像一座只通往后院的桥。新同事不敢动它，老同事绕着它走。每次改相关逻辑，都要先读半小时代码，确认自己不会踩到某根看不见的线。</p>
+<blockquote><p>代码不会因为「还能跑」就有存在的理由。它需要的是「还在被需要」。</p></blockquote>
+
+<h2 id="questions">二、删之前，先问三个问题</h2>
+<p>删除冲动谁都有，但勇气不等于鲁莽。我给自己定了三个问题，全部通过才动手。</p>
+<ul>
+  <li><strong>它解决了谁的问题？</strong>如果找不到一个具体的、仍然存在的使用者，那它大概率只是历史的化石。</li>
+  <li><strong>删掉之后，最坏会发生什么？</strong>想清楚回滚成本。如果只是恢复一次提交，那就没什么可怕；如果会丢数据、断服务，就必须先做迁移和灰度。</li>
+  <li><strong>如果明天要加回来，成本是多少？</strong>有时候「删掉」比「留着」更贵，因为业务可能只是暂时休眠。那就先标记弃用，而不是立刻处决。</li>
+</ul>
+<p>那套工作流抽象，三个问题的答案分别是：没人用了；最坏是回滚一次；加回来大约两天。于是它通过了。</p>
+
+<h2 id="design">三、删除也是一种设计</h2>
+<p>我们习惯把「设计」理解成增加：加一个功能，加一层抽象，加一个开关。但真正成熟的设计，往往体现在删减上。</p>
+<p>删掉重复的组件，界面才有统一的语言；删掉过度的抽象，代码才有清晰的边界；删掉「以防万一」的配置，系统才有可预测的行为。每一次删除，都是在回答同一个问题：什么才是真正重要的？</p>
+<p>当然，删除需要安全网。那次重构之前，我先做了三件事：补上覆盖核心路径的测试，确认没有外部系统依赖旧接口，把旧代码完整留在版本历史里。然后才拆掉桥。</p>
+<aside class="note">
+  <span class="note-title">NOTE / 一个可操作的习惯</span>
+  <p>每次准备删大块代码前，先写一段「删除说明」：它曾负责什么、为什么不再需要、如何回滚。把它放进 PR 描述里。半年后，你会感谢当时那个把来龙去脉写清楚的自己。</p>
+</aside>
+
+<h2 id="left">四、留下来的东西</h2>
+<p>删完之后，那个模块从 1900 行变成 700 行。新同事第一次读它，用了二十分钟，而不是半天。后来我们在这 700 行上加了两个新功能，都比预期快。</p>
+<p>我慢慢明白，代码库不是一间仓库，而是一座花园。仓库追求「都有」，花园追求「都活」。有些植物需要修剪，有些需要移走，还有一些，得承认它本来就不适合种在这里。</p>
+<hr>
+<p>现在每次看到一段「能跑但没人爱」的代码，我都会想起那个凌晨。删除键并不冷酷，它只是替未来问了一句：这里，还值得留一盏灯吗？</p>
+      </div>
+
+      <div class="article-tags" aria-label="文章标签">
+        <a class="tag" href="../index.html#writing">#工程</a>
+        <a class="tag" href="../index.html#writing">#重构</a>
+        <a class="tag" href="../index.html#writing">#技术债</a>
+      </div>
+
+      <div class="article-actions">
+        <button class="share-btn" type="button" data-share>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="16" r="2.2"/><path d="m7 9 6-3.5M7 11l6 3.5"/></svg>
+          分享这篇文章
+        </button>
+        <small>LAST EDITED · 2026.10.12</small>
+      </div>
+
+      <div class="author-box">
+        <span class="author-avatar" aria-hidden="true">墨</span>
+        <div>
+          <h3>林墨 · LIN MO</h3>
+          <p>写代码，也写字。关注前端、设计与那些让日常变慢一点的东西。这个博客是我的公开笔记本。</p>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="prev" href="garden-design.html"><span>PREV / 上一篇</span><strong>从《园冶》看信息架构</strong></a>
+        <a class="next" href="css-themes.html"><span>NEXT / 下一篇</span><strong>用 CSS 变量驯服三套视觉语言</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-aside">
+      <div class="toc">
+        <p class="toc-title">ON THIS PAGE</p>
+        <ul>
+          <li><a href="#not-wrong">一、那段代码没有错</a></li>
+          <li><a href="#questions">二、删之前，先问三个问题</a></li>
+          <li><a href="#design">三、删除也是一种设计</a></li>
+          <li><a href="#left">四、留下来的东西</a></li>
+        </ul>
+        <p class="toc-note">READ SLOWLY.<br>TAKE YOUR TIME.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true"><span>墨</span></span>
+        <div><strong>墨屿 MOYU</strong><p>在代码与山河之间，写一点慢的东西。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#writing">文章</a>
+        <a href="../index.html#about">关于</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-copy">© 2026 MOYU STUDIO · DESIGNED &amp; BUILT WITH PATIENCE</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "深夜重构：关于删代码的勇气",
+  "description": "真正困难的不是写出来，而是承认有些东西不该存在。一次删掉 1200 行代码的复盘。",
+  "datePublished": "2026-10-12",
+  "author": {
+    "@type": "Person",
+    "name": "林墨"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "墨屿 MOYU"
+  },
+  "inLanguage": "zh-CN"
+}
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

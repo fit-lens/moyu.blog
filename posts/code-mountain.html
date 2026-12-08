@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="把一天里最安静的四十分钟交给命令行。屏幕是黑的，字是绿的，心里却慢慢长出一片山色。">
+  <meta property="og:title" content="在终端里种一座山 · 墨屿 MOYU">
+  <meta property="og:description" content="把一天里最安静的四十分钟交给命令行。屏幕是黑的，字是绿的，心里却慢慢长出一片山色。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/og-cover.png">
+  <meta property="article:published_time" content="2026-11-28">
+  <title>在终端里种一座山 · 墨屿 MOYU</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) { document.documentElement.dataset.theme = 'tech'; }
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="ink-wash ink-wash--one"></div>
+    <div class="ink-wash ink-wash--two"></div>
+    <div class="ink-wash ink-wash--three"></div>
+    <div class="pure-frame"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="墨屿首页">
+        <span class="brand-mark" aria-hidden="true"><span>墨</span></span>
+        <span class="brand-text">
+          <strong>墨屿</strong>
+          <small>MOYU / PERSONAL BLOG</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html#writing"><span class="nav-num">01</span>文章</a>
+        <a href="../index.html#about"><span class="nav-num">02</span>关于</a>
+        <a href="../index.html#now"><span class="nav-num">03</span>此刻</a>
+        <a class="nav-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="切换视觉主题">
+          <button type="button" data-set-theme="tech" aria-pressed="true" title="科技风">
+            <span class="theme-glyph" aria-hidden="true">⌁</span><span class="theme-label">科技</span>
+          </button>
+          <button type="button" data-set-theme="ink" aria-pressed="false" title="古风">
+            <span class="theme-glyph" aria-hidden="true">墨</span><span class="theme-label">古风</span>
+          </button>
+          <button type="button" data-set-theme="pure" aria-pressed="false" title="简约风">
+            <span class="theme-glyph" aria-hidden="true">○</span><span class="theme-label">简约</span>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-shell">
+    <article class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#writing">文章</a>
+        <span aria-hidden="true">/</span>
+        <span>随笔</span>
+      </nav>
+
+      <header class="article-header">
+        <p class="article-category">ESSAY / 随笔</p>
+        <h1 class="article-title">在终端里种一座山</h1>
+        <p class="article-subtitle">关于注意力、命令行，以及一个写代码的人如何在屏幕里给自己留一座山。</p>
+        <div class="article-meta">
+          <span class="author">林墨</span>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime="2026-11-28">2026.11.28</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>5 分钟阅读</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>892 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <span class="banner-index">NO. 01</span>
+        <span class="banner-tag">随笔</span>
+        <span class="banner-char">山</span>
+        <span class="banner-label">ESSAY / MOYU · 2026</span>
+      </div>
+
+      <div class="prose">
+<p>晚上十一点十七分，我关掉客厅的顶灯，只留一盏落在键盘边的台灯。屏幕暗下来，终端里那行绿色的提示符像一小片夜光。</p>
+<p>白天，我的浏览器开着二十几个标签页：需求文档、设计稿、监控面板、没写完的邮件。它们一起发光，一起催促，像一座过于拥挤的城市。到了夜里，我会把这一切关掉，只打开一个空白终端。光标闪一下，再闪一下，世界就安静了。</p>
+<p>朋友说，你这是在逃避。我想了想，也许吧。但更多时候，我觉得自己是在种一座山。</p>
+
+<h2 id="silence">一、把一天调成静音</h2>
+<p>写代码的人很容易把「快」当成唯一的美德：更快的构建、更快的反馈、更快的上线。我们优化一切，却很少优化自己坐下来时的那口气。</p>
+<p>有一次连续加班两周，项目终于发版。我回到家，发现自己连电影都看不进去，只想把手机扣在桌上。那天晚上我没有开电脑，而是拿了一张纸，把第二天真正重要的三件事写下来。第二天，我用了四十分钟把它们做完，剩下的时间都在处理那些「看起来很重要」的噪音。</p>
+<blockquote><p>命令行最迷人的地方，不是效率，而是它把世界缩小成一行。你只能输入一件事，然后等它发生。</p></blockquote>
+<p>这种「一次只做一件事」的限制，反而让人松一口气。</p>
+
+<h2 id="garden">二、命令行是一座小园林</h2>
+<p>我常用一个不太准确的比喻：命令行像一座小园林。它没有瀑布，也没有假山，只有一些很朴素的路径。</p>
+<ul>
+  <li><code>cd</code> 是推开一扇门。你从一个房间走到另一个房间，知道自己在哪里。</li>
+  <li><code>ls</code> 是抬头看一眼。那里有什么，没有什么，一目了然。</li>
+  <li><code>grep</code> 是沿着一条小径找石头上的字。你给出一个词，它把藏着这个词的地方指给你。</li>
+  <li><code>git log</code> 是翻旧账，也是看年轮。每一行提交，都是某一天你在这里待过的证据。</li>
+</ul>
+<p>园林的好，不在于它大，而在于它知道哪里该停。终端也是这样：没有推荐流，没有红点，没有「你可能还喜欢」。它只回答你问的问题，然后继续沉默。</p>
+
+<h2 id="path">三、给注意力修一条小径</h2>
+<p>后来我给自己写了一个很小的脚本，放在 shell 的启动文件里。每次打开终端，它只做一件事：告诉我今天最重要的三件事，然后闭嘴。</p>
+<pre><code># 只留下今天真正要做的三件事
+today() {
+  printf '%s\n' \
+    "1. 写完那篇文章" \
+    "2. 回一封重要的信" \
+    "3. 去楼下走二十分钟"
+}
+
+# 打开终端时，轻轻提醒一次
+today</code></pre>
+<p>它不追踪完成率，不生成周报，也不给我发勋章。很多时候我一件都没做完，但它至少让我知道，自己原本想去哪里。</p>
+<p>注意力不是一根可以无限拉长的橡皮筋。它更像一条小径，需要被修整、被扫干净，也需要在尽头留一个可以坐下来发呆的地方。</p>
+<hr>
+<p>现在，每到夜里，我还是会打开那个终端。屏幕是黑的，字是绿的。窗外没有山，但我知道，只要光标还在闪，我就还有一块地方，可以慢慢地、不被打扰地，种一点东西。</p>
+      </div>
+
+      <div class="article-tags" aria-label="文章标签">
+        <a class="tag" href="../index.html#writing">#生活</a>
+        <a class="tag" href="../index.html#writing">#自然</a>
+        <a class="tag" href="../index.html#writing">#命令行</a>
+      </div>
+
+      <div class="article-actions">
+        <button class="share-btn" type="button" data-share>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="16" r="2.2"/><path d="m7 9 6-3.5M7 11l6 3.5"/></svg>
+          分享这篇文章
+        </button>
+        <small>LAST EDITED · 2026.11.28</small>
+      </div>
+
+      <div class="author-box">
+        <span class="author-avatar" aria-hidden="true">墨</span>
+        <div>
+          <h3>林墨 · LIN MO</h3>
+          <p>写代码，也写字。关注前端、设计与那些让日常变慢一点的东西。这个博客是我的公开笔记本。</p>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="prev" href="whitespace.html"><span>PREV / 上一篇</span><strong>留白不是空：界面里的呼吸感</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-aside">
+      <div class="toc">
+        <p class="toc-title">ON THIS PAGE</p>
+        <ul>
+          <li><a href="#silence">一、把一天调成静音</a></li>
+          <li><a href="#garden">二、命令行是一座小园林</a></li>
+          <li><a href="#path">三、给注意力修一条小径</a></li>
+        </ul>
+        <p class="toc-note">READ SLOWLY.<br>TAKE YOUR TIME.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true"><span>墨</span></span>
+        <div><strong>墨屿 MOYU</strong><p>在代码与山河之间，写一点慢的东西。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#writing">文章</a>
+        <a href="../index.html#about">关于</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-copy">© 2026 MOYU STUDIO · DESIGNED &amp; BUILT WITH PATIENCE</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "在终端里种一座山",
+  "description": "把一天里最安静的四十分钟交给命令行。屏幕是黑的，字是绿的，心里却慢慢长出一片山色。",
+  "datePublished": "2026-11-28",
+  "author": {
+    "@type": "Person",
+    "name": "林墨"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "墨屿 MOYU"
+  },
+  "inLanguage": "zh-CN"
+}
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

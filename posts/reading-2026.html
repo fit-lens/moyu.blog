@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="一些在深夜陪我工作、写作和发呆的书与软件。没有生产力焦虑，只有真实的使用痕迹。">
+  <meta property="og:title" content="我的 2026 阅读与工具清单 · 墨屿 MOYU">
+  <meta property="og:description" content="一些在深夜陪我工作、写作和发呆的书与软件。没有生产力焦虑，只有真实的使用痕迹。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/og-cover.png">
+  <meta property="article:published_time" content="2026-09-08">
+  <title>我的 2026 阅读与工具清单 · 墨屿 MOYU</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) { document.documentElement.dataset.theme = 'tech'; }
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="ink-wash ink-wash--one"></div>
+    <div class="ink-wash ink-wash--two"></div>
+    <div class="ink-wash ink-wash--three"></div>
+    <div class="pure-frame"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="墨屿首页">
+        <span class="brand-mark" aria-hidden="true"><span>墨</span></span>
+        <span class="brand-text">
+          <strong>墨屿</strong>
+          <small>MOYU / PERSONAL BLOG</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html#writing"><span class="nav-num">01</span>文章</a>
+        <a href="../index.html#about"><span class="nav-num">02</span>关于</a>
+        <a href="../index.html#now"><span class="nav-num">03</span>此刻</a>
+        <a class="nav-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="切换视觉主题">
+          <button type="button" data-set-theme="tech" aria-pressed="true" title="科技风">
+            <span class="theme-glyph" aria-hidden="true">⌁</span><span class="theme-label">科技</span>
+          </button>
+          <button type="button" data-set-theme="ink" aria-pressed="false" title="古风">
+            <span class="theme-glyph" aria-hidden="true">墨</span><span class="theme-label">古风</span>
+          </button>
+          <button type="button" data-set-theme="pure" aria-pressed="false" title="简约风">
+            <span class="theme-glyph" aria-hidden="true">○</span><span class="theme-label">简约</span>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-shell">
+    <article class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#writing">文章</a>
+        <span aria-hidden="true">/</span>
+        <span>随笔</span>
+      </nav>
+
+      <header class="article-header">
+        <p class="article-category">ESSAY / 随笔</p>
+        <h1 class="article-title">我的 2026 阅读与工具清单</h1>
+        <p class="article-subtitle">不追求读得多，也不追求工具全。只留下那些真的被用过、且愿意再用一次的东西。</p>
+        <div class="article-meta">
+          <span class="author">林墨</span>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime="2026-09-08">2026.09.08</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>4 分钟阅读</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>675 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <span class="banner-index">NO. 06</span>
+        <span class="banner-tag">随笔</span>
+        <span class="banner-char">读</span>
+        <span class="banner-label">ESSAY / MOYU · 2026</span>
+      </div>
+
+      <div class="prose">
+<p>每年这个时候，我都会整理一次书桌和硬盘。今年没有做「年度总结」的宏大计划，只是想诚实记录一下：过去一年，哪些书和工具真的进入了我的日常。</p>
+
+<h2 id="books">一、重读的几本书</h2>
+<ul>
+  <li><strong>《园冶》· 计成</strong>——今年读得最慢的一本。它讲造园，却总让我想到界面与信息架构。读的时候不必懂园林，懂「人怎么走路」就够了。</li>
+  <li><strong>《设计中的设计》· 原研哉</strong>——重读。以前只看图，现在更在意那些几乎看不见的部分：空白、触感、以及「不设计」的设计。</li>
+  <li><strong>《禅与摩托车维修艺术》· 罗伯特·波西格</strong>——一本关于「把事情做好」的书。它让我重新接受一件事实：认真修一把螺丝刀，和认真写一个函数，并没有高下之分。</li>
+  <li><strong>《献给阿尔吉侬的花束》· 丹尼尔·凯斯</strong>——今年唯一读到眼眶发热的小说。聪明并不自动带来幸福，这个道理，写代码的人尤其容易忘。</li>
+</ul>
+<p>我不再给自己定「一年五十本」的目标。读得少一点，但每本都留一点时间反刍，反而记得更久。</p>
+
+<h2 id="tools">二、留在桌面上的工具</h2>
+<ul>
+  <li><strong>Obsidian</strong>——所有笔记的最终归宿。纯文本、可迁移，不把我锁在某个云端。界面不算漂亮，但足够安静。</li>
+  <li><strong>Raycast</strong>——把「打开某个东西」这件事缩短到几个字母。真正的高效不是做得更多，而是少被打断。</li>
+  <li><strong>Figma</strong>——画界面，也画一些没有用的东西。最近在用它排一本给朋友的小册子。</li>
+  <li><strong>VS Code</strong>——没有惊喜，也没有惊吓。用了很多年，像一张坐惯了的椅子。</li>
+</ul>
+<p>今年卸载的工具比装上的多。我逐渐相信，工具的价值不在于它能做多少事，而在于它能否让你忘记它的存在。</p>
+
+<h2 id="note">三、一条没有效率的笔记</h2>
+<p>年中我建了一个叫「无用」的笔记库，专门放那些不能变成文章、不能放进作品集、也不能解决任何问题的东西：一段梦、一句在路边听到的话、一张拍糊了的照片。</p>
+<blockquote><p>人需要一些完全不产出成果的时间，来确认自己不只是一个生产者。</p></blockquote>
+<p>这个笔记库现在有 73 条。它没有标签体系，没有双向链接，也没有复盘。但我偶尔翻到，会觉得这一年没有白过。</p>
+<hr>
+<p>如果要用一句话总结今年：少读一点，少装一点，少证明一点。把省下来的力气，用来把手里的事做得更像自己。</p>
+      </div>
+
+      <div class="article-tags" aria-label="文章标签">
+        <a class="tag" href="../index.html#writing">#阅读</a>
+        <a class="tag" href="../index.html#writing">#工具</a>
+        <a class="tag" href="../index.html#writing">#生活</a>
+      </div>
+
+      <div class="article-actions">
+        <button class="share-btn" type="button" data-share>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="16" r="2.2"/><path d="m7 9 6-3.5M7 11l6 3.5"/></svg>
+          分享这篇文章
+        </button>
+        <small>LAST EDITED · 2026.09.08</small>
+      </div>
+
+      <div class="author-box">
+        <span class="author-avatar" aria-hidden="true">墨</span>
+        <div>
+          <h3>林墨 · LIN MO</h3>
+          <p>写代码，也写字。关注前端、设计与那些让日常变慢一点的东西。这个博客是我的公开笔记本。</p>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="next" href="garden-design.html"><span>NEXT / 下一篇</span><strong>从《园冶》看信息架构</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-aside">
+      <div class="toc">
+        <p class="toc-title">ON THIS PAGE</p>
+        <ul>
+          <li><a href="#books">一、重读的几本书</a></li>
+          <li><a href="#tools">二、留在桌面上的工具</a></li>
+          <li><a href="#note">三、一条没有效率的笔记</a></li>
+        </ul>
+        <p class="toc-note">READ SLOWLY.<br>TAKE YOUR TIME.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true"><span>墨</span></span>
+        <div><strong>墨屿 MOYU</strong><p>在代码与山河之间，写一点慢的东西。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#writing">文章</a>
+        <a href="../index.html#about">关于</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-copy">© 2026 MOYU STUDIO · DESIGNED &amp; BUILT WITH PATIENCE</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "我的 2026 阅读与工具清单",
+  "description": "一些在深夜陪我工作、写作和发呆的书与软件。没有生产力焦虑，只有真实的使用痕迹。",
+  "datePublished": "2026-09-08",
+  "author": {
+    "@type": "Person",
+    "name": "林墨"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "墨屿 MOYU"
+  },
+  "inLanguage": "zh-CN"
+}
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

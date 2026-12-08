@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="墨屿 MOYU — 林墨的个人博客。在代码与山河之间，写技术、设计与那些无用之用。">
+  <meta property="og:title" content="墨屿 MOYU · 在代码与山河之间">
+  <meta property="og:description" content="一个写代码的人，关于技术、设计与生活的慢笔记。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/og-cover.png">
+  <title>墨屿 MOYU · 在代码与山河之间</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'tech';
+      }
+    })();
+  </script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="ink-wash ink-wash--one"></div>
+    <div class="ink-wash ink-wash--two"></div>
+    <div class="ink-wash ink-wash--three"></div>
+    <div class="pure-frame"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="墨屿首页">
+        <span class="brand-mark" aria-hidden="true"><span>墨</span></span>
+        <span class="brand-text">
+          <strong>墨屿</strong>
+          <small>MOYU / PERSONAL BLOG</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#writing"><span class="nav-num">01</span>文章</a>
+        <a href="#about"><span class="nav-num">02</span>关于</a>
+        <a href="#now"><span class="nav-num">03</span>此刻</a>
+        <a class="nav-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="切换视觉主题">
+          <button type="button" data-set-theme="tech" aria-pressed="true" title="科技风">
+            <span class="theme-glyph" aria-hidden="true">⌁</span><span class="theme-label">科技</span>
+          </button>
+          <button type="button" data-set-theme="ink" aria-pressed="false" title="古风">
+            <span class="theme-glyph" aria-hidden="true">墨</span><span class="theme-label">古风</span>
+          </button>
+          <button type="button" data-set-theme="pure" aria-pressed="false" title="简约风">
+            <span class="theme-glyph" aria-hidden="true">○</span><span class="theme-label">简约</span>
+          </button>
+        </div>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>PERSONAL BLOG · EST. 2021</span>
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>SHANGHAI / CN</span>
+        </p>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="title-line reveal">在代码与</span>
+          <span class="title-line reveal"><em>山河</em>之间<span class="title-caret" aria-hidden="true">_</span></span>
+        </h1>
+
+        <p class="hero-lede reveal">
+          我是林墨，一名写代码的人，也是一个笨拙的记录者。<br>
+          在这里存放技术、设计与那些<strong>无用之用</strong>。
+        </p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#writing">
+            开始阅读
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#about">认识我 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <dl class="hero-facts reveal">
+          <div><dt>坐标</dt><dd>31.23°N / 121.47°E</dd></div>
+          <div><dt>身份</dt><dd>Developer / Writer</dd></div>
+          <div><dt>状态</dt><dd><span class="status-pulse" aria-hidden="true"></span>保持好奇</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage reveal" aria-label="主题视觉">
+        <div class="stage-halo" aria-hidden="true"></div>
+
+        <div class="artifact artifact-tech" aria-hidden="true">
+          <div class="tech-orbit">
+            <span class="orbit-ring orbit-ring--one"></span>
+            <span class="orbit-ring orbit-ring--two"></span>
+            <span class="orbit-dot orbit-dot--one"></span>
+            <span class="orbit-dot orbit-dot--two"></span>
+            <span class="orbit-core">墨</span>
+          </div>
+
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-lights"><i></i><i></i><i></i></span>
+              <span>linmo@moyu — zsh</span>
+              <span class="terminal-time">22:41</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">➜</span> <span class="cmd">whoami</span></p>
+              <p class="output">林墨 <span class="dim">/ developer &amp; writer</span></p>
+              <p><span class="prompt">➜</span> <span class="cmd">cat now.txt</span></p>
+              <p class="output">在写一个关于「留白」的组件库。</p>
+              <p class="output dim">最近在听：坂本龍一 — async</p>
+              <p><span class="prompt">➜</span> <span class="cmd">echo "hello, world"</span><span class="terminal-cursor"></span></p>
+            </div>
+          </div>
+
+          <span class="float-chip float-chip--a">SYS / ONLINE</span>
+          <span class="float-chip float-chip--b">BUILD 026.12</span>
+        </div>
+
+        <div class="artifact artifact-ink" aria-hidden="true">
+          <div class="ink-moon"></div>
+          <div class="ink-mountains">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="ink-vertical">山河入墨</p>
+          <div class="ink-seal"><span>墨</span><span>屿</span></div>
+          <p class="ink-caption">一纸山河，半窗灯火。</p>
+          <span class="ink-stroke ink-stroke--a"></span>
+          <span class="ink-stroke ink-stroke--b"></span>
+        </div>
+
+        <div class="artifact artifact-pure" aria-hidden="true">
+          <div class="pure-ring">
+            <span class="pure-ring-text">MOYU · 001 · PERSONAL ·</span>
+            <span class="pure-ring-center">墨</span>
+          </div>
+          <div class="pure-index">
+            <span class="pure-index-num">01</span>
+            <p>Less,<br>but better.</p>
+          </div>
+          <div class="pure-rule"><span>CODE</span><span>DESIGN</span><span>LIFE</span></div>
+        </div>
+
+        <span class="stage-note stage-note--top">SCROLL TO EXPLORE</span>
+        <span class="stage-note stage-note--bottom">© MOYU STUDIO</span>
+      </div>
+
+      <a class="scroll-cue" href="#writing" aria-label="向下滚动到文章">
+        <span>SCROLL</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>CODE</span><i>✦</i><span>DESIGN</span><i>✦</i><span>LITERATURE</span><i>✦</i><span>COFFEE</span><i>✦</i><span>OPEN SOURCE</span><i>✦</i><span>山河</span><i>✦</i><span>留白</span><i>✦</i>
+        <span>CODE</span><i>✦</i><span>DESIGN</span><i>✦</i><span>LITERATURE</span><i>✦</i><span>COFFEE</span><i>✦</i><span>OPEN SOURCE</span><i>✦</i><span>山河</span><i>✦</i><span>留白</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section writing section-shell" id="writing" aria-labelledby="writing-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker reveal"><span>01</span> SELECTED WRITINGS</p>
+          <h2 class="section-title reveal" id="writing-title">最近写下的</h2>
+        </div>
+        <p class="section-intro reveal">
+          关于工程、界面与生活的一些慢思考。<br>
+          不追热点，只记录真正想明白的事。
+        </p>
+      </div>
+
+      <div class="writing-tools reveal">
+        <div class="filters" role="group" aria-label="按分类筛选文章">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">全部 <span>06</span></button>
+          <button type="button" class="filter" data-filter="tech" aria-pressed="false">技术 <span>02</span></button>
+          <button type="button" class="filter" data-filter="design" aria-pressed="false">设计 <span>02</span></button>
+          <button type="button" class="filter" data-filter="essay" aria-pressed="false">随笔 <span>02</span></button>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+          <span class="sr-only">搜索文章</span>
+          <input type="search" id="post-search" placeholder="搜索标题 / 标签" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+      </div>
+
+      <div class="post-grid" id="post-grid">
+        <article class="post-card post-card--feature" data-tags="essay life nature" data-title="在终端里种一座山">
+          <a class="card-link" href="posts/code-mountain.html">
+            <div class="post-art art-grid" aria-hidden="true">
+              <span class="art-index">01</span>
+              <span class="art-char">山</span>
+              <span class="art-line art-line--a"></span>
+              <span class="art-line art-line--b"></span>
+              <span class="art-coord">31°14′N · 121°29′E</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">随笔</span>
+                <time datetime="2026-11-28">2026.11.28</time>
+                <span>5 min read</span>
+              </div>
+              <h3>在终端里种一座山</h3>
+              <p>把一天里最安静的四十分钟交给命令行。屏幕是黑的，字是绿的，心里却慢慢长出一片山色。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="post-card" data-tags="design visual" data-title="留白不是空：界面里的呼吸感">
+          <a class="card-link" href="posts/whitespace.html">
+            <div class="post-art art-void" aria-hidden="true">
+              <span class="art-index">02</span>
+              <span class="art-char">白</span>
+              <span class="art-orbit"></span>
+              <span class="art-note">LESS / MORE</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">设计</span>
+                <time datetime="2026-11-16">2026.11.16</time>
+                <span>5 min read</span>
+              </div>
+              <h3>留白不是空：界面里的呼吸感</h3>
+              <p>我们总想填满每一寸像素，却忘了空白本身也在说话。关于间距、节奏与视觉的沉默。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="post-card" data-tags="tech frontend css" data-title="用 CSS 变量驯服三套视觉语言">
+          <a class="card-link" href="posts/css-themes.html">
+            <div class="post-art art-code" aria-hidden="true">
+              <span class="art-index">03</span>
+              <span class="art-ring art-ring--a"></span>
+              <span class="art-ring art-ring--b"></span>
+              <span class="art-glyph">{ }</span>
+              <span class="art-note">--theme: tech;</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">技术</span>
+                <time datetime="2026-10-30">2026.10.30</time>
+                <span>6 min read</span>
+              </div>
+              <h3>用 CSS 变量驯服三套视觉语言</h3>
+              <p>同一份 DOM，如何在科技、古风与极简之间自由切换？一次关于设计令牌与语义化变量的实践。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="post-card" data-tags="tech engineering refactor" data-title="深夜重构：关于删代码的勇气">
+          <a class="card-link" href="posts/delete-code.html">
+            <div class="post-art art-stack" aria-hidden="true">
+              <span class="art-index">04</span>
+              <span class="art-window art-window--a"></span>
+              <span class="art-window art-window--b"></span>
+              <span class="art-window art-window--c"></span>
+              <span class="art-note">- 1,204 lines</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">技术</span>
+                <time datetime="2026-10-12">2026.10.12</time>
+                <span>5 min read</span>
+              </div>
+              <h3>深夜重构：关于删代码的勇气</h3>
+              <p>真正困难的不是写出来，而是承认有些东西不该存在。一次删掉 1200 行代码的复盘。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="post-card" data-tags="design ancient garden" data-title="从《园冶》看信息架构">
+          <a class="card-link" href="posts/garden-design.html">
+            <div class="post-art art-ink" aria-hidden="true">
+              <span class="art-index">05</span>
+              <span class="art-blob"></span>
+              <span class="art-char">园</span>
+              <span class="art-seal">借景</span>
+              <span class="art-note">YUANYE / 1631</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">设计</span>
+                <time datetime="2026-09-24">2026.09.24</time>
+                <span>5 min read</span>
+              </div>
+              <h3>从《园冶》看信息架构</h3>
+              <p>借景、障景、框景与游线——四百年前的造园术，意外地适合用来思考数字产品。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="post-card" data-tags="essay reading tools" data-title="我的 2026 阅读与工具清单">
+          <a class="card-link" href="posts/reading-2026.html">
+            <div class="post-art art-type" aria-hidden="true">
+              <span class="art-index">06</span>
+              <span class="art-char">读</span>
+              <span class="art-meta">12 BOOKS<br>04 TOOLS<br>01 NOTE</span>
+            </div>
+            <div class="post-content">
+              <div class="post-meta">
+                <span class="tag">随笔</span>
+                <time datetime="2026-09-08">2026.09.08</time>
+                <span>4 min read</span>
+              </div>
+              <h3>我的 2026 阅读与工具清单</h3>
+              <p>一些在深夜陪我工作、写作和发呆的书与软件。没有生产力焦虑，只有真实的使用痕迹。</p>
+              <span class="read-more">阅读全文 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <p class="empty-state" id="empty-state" hidden>没有找到对应的文字。换个关键词试试。</p>
+      <p class="result-count" id="result-count" aria-live="polite">共 6 篇文章</p>
+    </section>
+
+    <section class="section about section-shell" id="about" aria-labelledby="about-title">
+      <div class="about-visual reveal">
+        <div class="portrait">
+          <div class="portrait-grid" aria-hidden="true"></div>
+          <span class="portrait-eyebrow">PORTRAIT / 001</span>
+          <span class="portrait-mark" aria-hidden="true">墨</span>
+          <span class="portrait-vertical" aria-hidden="true">林墨 · LIN MO</span>
+          <span class="portrait-corner portrait-corner--tl" aria-hidden="true"></span>
+          <span class="portrait-corner portrait-corner--br" aria-hidden="true"></span>
+        </div>
+        <div class="portrait-stamp" aria-hidden="true">保持<br>好奇</div>
+        <p class="portrait-caption">「把复杂留给自己，把安静留给读者。」</p>
+      </div>
+
+      <div class="about-copy">
+        <p class="section-kicker reveal"><span>02</span> ABOUT ME</p>
+        <h2 class="section-title reveal" id="about-title">写代码，也写<br><em>无用之用</em>。</h2>
+        <p class="about-lede reveal">白天和组件、类型、构建工具打交道；夜里读书、写字、看很慢的电影。相信好的技术与好的文字一样，都应该让人松一口气。</p>
+        <p class="reveal">目前住在上海，做独立产品与前端架构。这个博客始于 2021 年一个失眠的凌晨，用来安放那些不适合发在别处的东西。</p>
+
+        <dl class="stats reveal">
+          <div><dt>06</dt><dd>年写代码</dd></div>
+          <div><dt>48</dt><dd>篇笔记</dd></div>
+          <div><dt>∞</dt><dd>杯手冲</dd></div>
+        </dl>
+
+        <ol class="timeline reveal">
+          <li><time>2026</time><span>开始认真经营「墨屿」，决定写慢一点。</span></li>
+          <li><time>2024</time><span>离开大厂，成为独立开发者与自由前端。</span></li>
+          <li><time>2021</time><span>写下第一行真正意义上的前端代码。</span></li>
+        </ol>
+
+        <a class="text-link reveal" href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>
+          在 GitHub 上找我
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="section now section-shell" id="now" aria-labelledby="now-title">
+      <div class="now-head reveal">
+        <p class="section-kicker"><span>03</span> NOW / 此刻</p>
+        <h2 class="section-title" id="now-title">最近在做的事</h2>
+        <p class="now-date">UPDATED · 2026.12.08</p>
+      </div>
+      <div class="now-grid">
+        <div class="now-item reveal">
+          <span class="now-num">A</span>
+          <h3>正在写</h3>
+          <p>一个叫 <em>Still</em> 的组件库，试着把「留白」变成可以被复用的设计决策。</p>
+          <span class="now-tag">React / CSS / Motion</span>
+        </div>
+        <div class="now-item reveal">
+          <span class="now-num">B</span>
+          <h3>正在读</h3>
+          <p>《园冶》与《设计中的设计》。一本教人借景，一本教人退后。</p>
+          <span class="now-tag">阅读 / 重读</span>
+        </div>
+        <div class="now-item reveal">
+          <span class="now-num">C</span>
+          <h3>正在听</h3>
+          <p>坂本龍一《async》，以及深夜厨房里水壶烧开的声音。</p>
+          <span class="now-tag">Ambient / Field recording</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section-shell" aria-label="联系">
+      <div class="closing-inner reveal">
+        <p class="closing-kicker">KEEP IN TOUCH</p>
+        <h2>有想法，或者<br>只是想说声<em>嗨</em>。</h2>
+        <a class="closing-mail" href="mailto:hello@moyu.blog">hello@moyu.blog <span aria-hidden="true">↗</span></a>
+        <p class="closing-note">通常会在两天内回复。也欢迎在 GitHub 上一起写点东西。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true"><span>墨</span></span>
+        <div><strong>墨屿 MOYU</strong><p>在代码与山河之间，写一点慢的东西。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="#writing">文章</a>
+        <a href="#about">关于</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-copy">© 2026 MOYU STUDIO · DESIGNED &amp; BUILT WITH PATIENCE</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

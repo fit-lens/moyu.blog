@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="同一份 DOM，如何在科技、古风与极简之间自由切换？一次关于设计令牌与语义化变量的实践。">
+  <meta property="og:title" content="用 CSS 变量驯服三套视觉语言 · 墨屿 MOYU">
+  <meta property="og:description" content="同一份 DOM，如何在科技、古风与极简之间自由切换？一次关于设计令牌与语义化变量的实践。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/img/og-cover.png">
+  <meta property="article:published_time" content="2026-10-30">
+  <title>用 CSS 变量驯服三套视觉语言 · 墨屿 MOYU</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('theme');
+        var saved = localStorage.getItem('moyu-theme');
+        var valid = ['tech', 'ink', 'pure'];
+        document.documentElement.dataset.theme = valid.indexOf(requested) > -1
+          ? requested
+          : (valid.indexOf(saved) > -1 ? saved : 'tech');
+      } catch (e) { document.documentElement.dataset.theme = 'tech'; }
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="ink-wash ink-wash--one"></div>
+    <div class="ink-wash ink-wash--two"></div>
+    <div class="ink-wash ink-wash--three"></div>
+    <div class="pure-frame"></div>
+    <div class="grain"></div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="墨屿首页">
+        <span class="brand-mark" aria-hidden="true"><span>墨</span></span>
+        <span class="brand-text">
+          <strong>墨屿</strong>
+          <small>MOYU / PERSONAL BLOG</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="../index.html#writing"><span class="nav-num">01</span>文章</a>
+        <a href="../index.html#about"><span class="nav-num">02</span>关于</a>
+        <a href="../index.html#now"><span class="nav-num">03</span>此刻</a>
+        <a class="nav-github" href="https://github.com/" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="切换视觉主题">
+          <button type="button" data-set-theme="tech" aria-pressed="true" title="科技风">
+            <span class="theme-glyph" aria-hidden="true">⌁</span><span class="theme-label">科技</span>
+          </button>
+          <button type="button" data-set-theme="ink" aria-pressed="false" title="古风">
+            <span class="theme-glyph" aria-hidden="true">墨</span><span class="theme-label">古风</span>
+          </button>
+          <button type="button" data-set-theme="pure" aria-pressed="false" title="简约风">
+            <span class="theme-glyph" aria-hidden="true">○</span><span class="theme-label">简约</span>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="article-shell">
+    <article class="article-main">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="../index.html">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="../index.html#writing">文章</a>
+        <span aria-hidden="true">/</span>
+        <span>技术</span>
+      </nav>
+
+      <header class="article-header">
+        <p class="article-category">TECH / 技术</p>
+        <h1 class="article-title">用 CSS 变量驯服三套视觉语言</h1>
+        <p class="article-subtitle">不是写三份 CSS，而是让同一套组件学会三种说话方式。</p>
+        <div class="article-meta">
+          <span class="author">林墨</span>
+          <span class="dot" aria-hidden="true"></span>
+          <time datetime="2026-10-30">2026.10.30</time>
+          <span class="dot" aria-hidden="true"></span>
+          <span>6 分钟阅读</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>1,050 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <span class="banner-index">NO. 03</span>
+        <span class="banner-tag">技术</span>
+        <span class="banner-char">变</span>
+        <span class="banner-label">TECH / MOYU · 2026</span>
+      </div>
+
+      <div class="prose">
+<p>这个博客有三种皮肤：科技、古风、简约。它们看起来像三个完全不同的网站：一个冷光、一个宣纸、一个近乎无色。但它们的 HTML 是同一份，组件也是同一套。</p>
+<p>做法并不神秘：把「长什么样」从组件里抽出来，变成一组有语义的变量，再让主题只负责换值。</p>
+
+<h2 id="tokens">一、先有词汇，再有皮肤</h2>
+<p>最早我犯过一个错误：给每个主题写一套覆盖样式。</p>
+<pre><code>html[data-theme="ink"] .card { background: #f8f2e6; }
+html[data-theme="ink"] .card h3 { color: #29231c; }
+html[data-theme="ink"] .card p { color: #6d6152; }
+/* ……然后是 tech、pure，以及每个组件 */</code></pre>
+<p>三天后，我有了三百行互相打架的选择器。每加一个组件，就要在三个地方各写一遍。主题不是皮肤，而是一场无休止的补丁。</p>
+<p>后来我把变量分成两层。第一层是基础令牌：颜色、字体、圆角、阴影、间距，它们只描述「有什么」。第二层是语义令牌：背景、表面、正文、次要文字、强调色、分隔线，它们描述「用在哪里」。</p>
+<pre><code>:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --text: #161616;
+  --muted: #6f6d68;
+  --accent: #171717;
+  --line: #dedbd3;
+  --radius-card: 0px;
+}</code></pre>
+<p>组件只认第二层，永远不直接写十六进制颜色。</p>
+
+<h2 id="semantic">二、语义层是中间人</h2>
+<p>主题切换时，只改语义令牌的值。科技主题把背景压到近黑，把强调色换成青绿；古风主题换成宣纸与朱砂；简约主题则几乎抽掉所有颜色，只留下墨色与留白。</p>
+<pre><code>html[data-theme="ink"] {
+  --bg: #f1eadb;
+  --surface: #f8f2e6;
+  --text: #29231c;
+  --muted: #6d6152;
+  --accent: #9f2f27;
+  --line: rgba(68, 52, 34, .17);
+  --radius-card: 2px;
+}
+
+html[data-theme="tech"] {
+  --bg: #05070d;
+  --surface: #0b1220;
+  --text: #e9f1ff;
+  --muted: #93a3ba;
+  --accent: #5eead4;
+  --line: rgba(143, 171, 209, .17);
+  --radius-card: 18px;
+}</code></pre>
+<p>注意，切换的不只是颜色。圆角、字体、阴影、甚至动效的缓动曲线，都可以是主题的一部分。古风的卡片几乎不圆角，阴影很轻；科技的卡片圆角更大，带一点冷光。这样切换时，变化的是气质，而不只是色相。</p>
+
+<h2 id="skin">三、组件只认语义</h2>
+<p>于是组件可以写得非常干净：</p>
+<pre><code>.card {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+
+.card p {
+  color: var(--muted);
+}</code></pre>
+<p>组件不需要知道当前是哪套主题。它只说：「我是一个表面，我有一段正文，我有一条分隔线。」主题负责回答这些词在当前语境里长什么样。</p>
+<p>这也是设计令牌真正有价值的地方：它让「改版」从一次全局搜索替换，变成一次有边界的值修改。</p>
+
+<h2 id="details">四、三种气质，藏在细节里</h2>
+<p>颜色最容易做，也最容易被误认为全部。真正让三套主题站住的，是一些更细的决定。</p>
+<ul>
+  <li><strong>字体：</strong>科技风用无衬线、紧字距，标题有重量；古风用楷体与宋体，字号更大、字距更松；简约风用宋体做大标题，正文保持无衬线，形成克制的对比。</li>
+  <li><strong>圆角：</strong>科技 18px，古风 2px，简约 0。圆角越小，越像纸与印刷；越大，越像屏幕与界面。</li>
+  <li><strong>阴影：</strong>科技用黑色大扩散，制造悬浮感；古风用暖褐色的极浅阴影，像纸落在桌上；简约几乎不用阴影，只靠线和留白。</li>
+  <li><strong>动效：</strong>科技可以快、可以有光；古风要慢、要像墨晕开；简约最好几乎察觉不到。</li>
+</ul>
+<aside class="note">
+  <span class="note-title">NOTE / 一个容易忽略的坑</span>
+  <p>变量名不要带主题色彩，比如 <code>--blue</code>、<code>--paper</code>。主题一换，词就不准了。用 <code>--accent</code>、<code>--surface</code> 这样的语义名，组件才能真的与皮肤解耦。</p>
+</aside>
+<p>最后，切换主题时记得处理首屏闪烁：在 <code>&lt;head&gt;</code> 里用一段很小的内联脚本读取 <code>localStorage</code>，在 CSS 加载前就把 <code>data-theme</code> 写到 <code>&lt;html&gt;</code> 上。否则用户会先看到默认主题，再闪一下变成他选的那套。</p>
+<hr>
+<p>三套皮肤做完，我最大的收获不是 CSS 技巧，而是一个更普遍的原则：把「是什么」和「看起来怎样」分开。前者稳定，后者可以随语境流动。组件如此，写作如此，生活大概也是如此。</p>
+      </div>
+
+      <div class="article-tags" aria-label="文章标签">
+        <a class="tag" href="../index.html#writing">#前端</a>
+        <a class="tag" href="../index.html#writing">#CSS</a>
+        <a class="tag" href="../index.html#writing">#设计系统</a>
+      </div>
+
+      <div class="article-actions">
+        <button class="share-btn" type="button" data-share>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4" r="2.2"/><circle cx="5" cy="10" r="2.2"/><circle cx="15" cy="16" r="2.2"/><path d="m7 9 6-3.5M7 11l6 3.5"/></svg>
+          分享这篇文章
+        </button>
+        <small>LAST EDITED · 2026.10.30</small>
+      </div>
+
+      <div class="author-box">
+        <span class="author-avatar" aria-hidden="true">墨</span>
+        <div>
+          <h3>林墨 · LIN MO</h3>
+          <p>写代码，也写字。关注前端、设计与那些让日常变慢一点的东西。这个博客是我的公开笔记本。</p>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="prev" href="delete-code.html"><span>PREV / 上一篇</span><strong>深夜重构：关于删代码的勇气</strong></a>
+        <a class="next" href="whitespace.html"><span>NEXT / 下一篇</span><strong>留白不是空：界面里的呼吸感</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-aside">
+      <div class="toc">
+        <p class="toc-title">ON THIS PAGE</p>
+        <ul>
+          <li><a href="#tokens">一、先有词汇，再有皮肤</a></li>
+          <li><a href="#semantic">二、语义层是中间人</a></li>
+          <li><a href="#skin">三、组件只认语义</a></li>
+          <li><a href="#details">四、三种气质，藏在细节里</a></li>
+        </ul>
+        <p class="toc-note">READ SLOWLY.<br>TAKE YOUR TIME.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark--small" aria-hidden="true"><span>墨</span></span>
+        <div><strong>墨屿 MOYU</strong><p>在代码与山河之间，写一点慢的东西。</p></div>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html#writing">文章</a>
+        <a href="../index.html#about">关于</a>
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+      <p class="footer-copy">© 2026 MOYU STUDIO · DESIGNED &amp; BUILT WITH PATIENCE</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="back-top" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg>
+  </button>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "用 CSS 变量驯服三套视觉语言",
+  "description": "同一份 DOM，如何在科技、古风与极简之间自由切换？一次关于设计令牌与语义化变量的实践。",
+  "datePublished": "2026-10-30",
+  "author": {
+    "@type": "Person",
+    "name": "林墨"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "墨屿 MOYU"
+  },
+  "inLanguage": "zh-CN"
+}
+  </script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
