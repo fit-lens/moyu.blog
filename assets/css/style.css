@@ -11,6 +11,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -2457,7 +2458,7 @@ html[data-theme="pure"] .author-avatar { border-radius: 0; }
   .hero-facts div:last-child { grid-column: auto; }
   .hero-stage { min-height: 450px; }
   .artifact-tech { padding-top: 72px; }
-  .tech-orbit { width: 168px; height: 168px; top: -22px; right: 0; }
+  .tech-orbit { width: 168px; height: 168px; top: -22px; right: 6px; }
   .orbit-core { width: 46px; height: 46px; font-size: 19px; }
   .terminal { border-radius: 8px; }
   .terminal-bar { padding: 10px 12px; font-size: 8px; }
